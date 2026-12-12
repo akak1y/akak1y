@@ -48,4 +48,4 @@ local-first Tauri 2 + Rust app: photo folder → interactive map. rayon-parallel
 
 ## 📬 contact
 
-[Portfolio](https://akak1y.github.io/akak1y/) (RU / EN) · Telegram: [@ak4k1y](https://t.me/ak4k1y) • Discord: `.ak4k1y` • Email: `gamer.all.games@list.ru`
+[Portfolio](https://akak1y.github.io/akak1y/) (RU / EN) · Telegram: [@ak4k1y](https://t.me/ak4k1y) • Discord: `.ak4k1y` • Email: `akak1y.dev@mail.ru`
