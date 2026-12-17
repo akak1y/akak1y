@@ -32,7 +32,7 @@ jobs:
           JSON
           fi
 
-      - name: Scan MY public pushes with 4h cooldown
+      - name: Scan MY last commit per public repo (no cooldown, no events window)
         id: scan
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -44,42 +44,46 @@ jobs:
           to_epoch() { date -u -d "$1" +%s; }
 
           NOW_ISO=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-          NOW=$(date -u +%s)
 
           FORCE=false
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then FORCE=true; fi
-
-          LAST_UPDATE=$(jq -r '.last_update // "1970-01-01T00:00:00Z"' .github/activity-state.json)
-          LAST_UPDATE_EPOCH=$(to_epoch "$LAST_UPDATE")
-          COOLDOWN_SECONDS=14400   # 4 часа
-
-          if [ "$FORCE" != true ] && [ $((NOW - LAST_UPDATE_EPOCH)) -lt "$COOLDOWN_SECONDS" ]; then
-            echo "Cooldown active. Skipping scan."
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
 
           ALLOW=$(gh api "users/$USERNAME/repos?per_page=100" | jq -r --arg me "$USERNAME" '
             [ .[] | select(.fork == false and .private == false and .name != $me) | .full_name ]
           ')
 
-          EVENTS=$(gh api "users/$USERNAME/events?per_page=100")
+          echo "---- allow-list (public non-fork repos) ----"
+          printf '%s\n' "$ALLOW"
+          echo "--------------------------------------------"
 
-          LATEST_LINE=$(printf '%s' "$EVENTS" | jq -r --argjson allow "$ALLOW" '
-            [ .[]
-              | select(.type == "PushEvent")
-              | select(.repo.name as $r | ($allow | index($r)) != null)
-            ]
-            | sort_by(.created_at) | reverse
-            | .[0] // {}
-            | "\(.repo.name // "")\t\(.created_at // "")"
-          ')
+          PAIRS=/tmp/my_pushes.tsv
+          : > "$PAIRS"
+          while IFS= read -r repo; do
+            [ -z "$repo" ] && continue
+            COMMIT=$(gh api "repos/$repo/commits?author=$USERNAME&per_page=1" || echo '[]')
+            LINE=$(printf '%s' "$COMMIT" | jq -r '
+              if (type=="array" and length>0) then
+                .[0] | "\(.commit.committer.date // .commit.author.date)\t\(.sha[0:7])"
+              else "" end
+            ')
+            if [ -n "$LINE" ]; then
+              D=${LINE%%$'\t'*}
+              SHA=${LINE#*$'\t'}
+              printf '%s\t%s\t%s\n' "$D" "$repo" "$SHA" >> "$PAIRS"
+            fi
+          done < <(printf '%s\n' "$ALLOW" | jq -r '.[]')
 
-          LATEST_REPO=${LATEST_LINE%%$'\t'*}
-          LATEST_PUSHED_AT=${LATEST_LINE#*$'\t'}
+          echo "---- my latest commit per public repo ----"
+          sort -r "$PAIRS" | awk -F'\t' '{print $1"  "$2"  ("$3")"}'
+          echo "------------------------------------------"
+
+          BEST=$(sort -r "$PAIRS" | head -n 1)
+          LATEST_PUSHED_AT=${BEST%%$'\t'*}
+          REST=${BEST#*$'\t'}
+          LATEST_REPO=${REST%%$'\t'*}
 
           if [ -z "$LATEST_REPO" ] || [ -z "$LATEST_PUSHED_AT" ]; then
-            echo "No public push activity by THIS account found."
+            echo "No public commit by THIS account found in any allowed repo."
             echo "skip=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -118,9 +122,9 @@ jobs:
               ZoneInfo = None
 
           SIGNATURE = "last activity"
-          SIGNATURE_STYLE= "text"
-          SIGNATURE_GAP  = " "
-          SIGNATURE_COLOR= "374151"
+          SIGNATURE_STYLE = "text"
+          SIGNATURE_GAP = " "
+          SIGNATURE_COLOR = "374151"
 
           VALUE_COLOR = "7c3aed"
           LABEL_COLOR = "1f2937"
