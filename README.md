@@ -16,22 +16,22 @@ last activity ![last activity](https://img.shields.io/badge/akak1y%2FRAGEMP__ser
 ## projects
 
 - **[RAGEMP_server](https://github.com/akak1y/RAGEMP_server)** `active`
-  GTA V RP server from scratch: layered services, atomic money transactions, WebSocket admin panel, 437 tests.
+  GTA V RP server from scratch: layered services, atomic money transactions, WebSocket admin panel, 437 tests.  
   [![release](https://img.shields.io/github/v/release/akak1y/RAGEMP_server)](https://github.com/akak1y/RAGEMP_server/releases)
 
 - **MPhelper** `shipped` `private`
   Discord + Telegram bot for Majestic RP families: 15 servers, paid access, 10+ versions, 3 years solo.
 
 - **[CanvasMapper](https://github.com/akak1y/canvasmapper)** `stable`
-  zero-dependency Canvas 2D map engine: 14.3 kB gzip, 60 FPS at 1000+ markers, CI budget gate.
+  zero-dependency Canvas 2D map engine: 14.3 kB gzip, 60 FPS at 1000+ markers, CI budget gate.  
   [![npm](https://img.shields.io/npm/v/canvasmapper.svg)](https://www.npmjs.com/package/canvasmapper) [![downloads](https://img.shields.io/npm/dm/canvasmapper.svg)](https://www.npmjs.com/package/canvasmapper) [![CI](https://github.com/akak1y/canvasmapper/actions/workflows/ci.yml/badge.svg)](https://github.com/akak1y/canvasmapper/actions/workflows/ci.yml) [![demo](https://img.shields.io/badge/demo-live-06d6a0)](https://akak1y.github.io/canvasmapper/)
 
 - **[faultguard](https://github.com/akak1y/faultguard)** `active`
-  composable fault-tolerance primitives for async JS/TS: 48 tests, 90% coverage as a CI gate.
+  composable fault-tolerance primitives for async JS/TS: 48 tests, 90% coverage as a CI gate.  
   [![npm](https://img.shields.io/npm/v/faultguard.svg)](https://www.npmjs.com/package/faultguard) [![downloads](https://img.shields.io/npm/dm/faultguard.svg)](https://www.npmjs.com/package/faultguard) [![CI](https://github.com/akak1y/faultguard/actions/workflows/ci.yml/badge.svg)](https://github.com/akak1y/faultguard/actions/workflows/ci.yml)
 
 - **[cdn-mirror](https://github.com/akak1y/cdn-mirror)** `windows`
-  local static mirror against CDN truncation: BFS crawler, HTTPS on 443, zero deps.
+  local static mirror against CDN truncation: BFS crawler, HTTPS on 443, zero deps.  
   [![release](https://img.shields.io/github/v/release/akak1y/cdn-mirror)](https://github.com/akak1y/cdn-mirror/releases)
 
 - **[Alt](https://github.com/akak1y/Alt-b)** `team`
