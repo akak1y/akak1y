@@ -47,11 +47,11 @@ last activity ![last activity](https://img.shields.io/badge/akak1y%2FRAGEMP__ser
 
 ## stack
 
-**langs:** JS/TS · C++ · Python
-**backend:** Node.js · Sequelize · MySQL · Redis · WebSocket · JWT
-**frontend:** Vue 3 · Vite · Canvas 2D
-**systems:** Win32 · GDI+ · Direct2D · WASAPI · PowerShell
-**quality:** Jest · Vitest · ESLint · Prettier · GitHub Actions · dependency-cruiser
+**langs:** JS/TS · C++ · Python  
+**backend:** Node.js · Sequelize · MySQL · Redis · WebSocket · JWT  
+**frontend:** Vue 3 · Vite · Canvas 2D  
+**systems:** Win32 · GDI+ · Direct2D · WASAPI · PowerShell  
+**quality:** Jest · Vitest · ESLint · Prettier · GitHub Actions · dependency-cruiser  
 
 ---
 
