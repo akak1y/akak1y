@@ -358,3 +358,50 @@ footer {
         padding: 32px 16px;
     }
 }
+
+/* --- shot accordion: превью проекта, разворачивается по клику --- */
+:root {
+    --shot-fade: rgba(8, 10, 14, 0.82);
+}
+[data-theme='light'] {
+    --shot-fade: rgba(246, 244, 239, 0.92);
+}
+.shot {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    height: 160px;
+    border-radius: 10px;
+    margin: 10px 0 4px;
+    border: 1px solid rgba(127, 127, 127, 0.25);
+    transition: height 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
+    -webkit-user-select: none;
+    user-select: none;
+}
+.shot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+.shot::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 56px;
+    pointer-events: none;
+    background: linear-gradient(to top, var(--shot-fade), transparent);
+    opacity: 1;
+    transition:
+        opacity 0.3s,
+        height 0.3s;
+}
+.shot:hover::after {
+    height: 78px;
+}
+.shot.expanded::after {
+    opacity: 0;
+}

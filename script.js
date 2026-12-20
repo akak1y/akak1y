@@ -178,6 +178,56 @@
         { threshold: 0.1 },
     );
 
+    /* --- shot accordion --- */
+    (function () {
+        function fullH(shot) {
+            var img = shot.querySelector('img');
+            if (!img || !img.naturalWidth) return null;
+            return Math.round((shot.clientWidth * img.naturalHeight) / img.naturalWidth);
+        }
+        function collapse(s) {
+            s.classList.remove('expanded');
+            s.style.height = '';
+        }
+        function expand(s) {
+            var h = fullH(s);
+            if (h == null) {
+                var img = s.querySelector('img');
+                if (img)
+                    img.addEventListener(
+                        'load',
+                        function () {
+                            expand(s);
+                        },
+                        { once: true },
+                    );
+                return;
+            }
+            s.classList.add('expanded');
+            s.style.height = h + 'px';
+        }
+        document.querySelectorAll('.shot').forEach(function (s) {
+            s.addEventListener('click', function () {
+                var open = s.classList.contains('expanded');
+                document.querySelectorAll('.shot.expanded').forEach(function (o) {
+                    if (o !== s) collapse(o);
+                });
+                if (open) collapse(s);
+                else expand(s);
+            });
+        });
+        var rt;
+        window.addEventListener('resize', function () {
+            clearTimeout(rt);
+            rt = setTimeout(function () {
+                document.querySelectorAll('.shot.expanded').forEach(function (s) {
+                    var h = fullH(s);
+                    if (h != null) s.style.height = h + 'px';
+                });
+            }, 120);
+        });
+    })();
+
     function prepareReveal(scope) {
         scope.querySelectorAll('.project, .lang-card').forEach((el) => {
             el.style.opacity = 0;
