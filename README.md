@@ -40,7 +40,7 @@ last activity ![last activity](https://img.shields.io/badge/akak1y%2FDVD--screen
   ![Private](https://img.shields.io/badge/Private-black?style=for-the-badge)
 
 - **[DVD-screensaver](https://github.com/akak1y/DVD-screensaver)** — finished screensaver with per-pixel NumPy recoloring.  
-  ![Done](https://img.shields.io/badge/Done-grey?style=for-the-badge)
+  ![Done](https://img.shields.io/badge/Done-grey?style=for-the-badge) [![demo](https://img.shields.io/badge/demo-live-06d6a0)](https://akak1y.github.io/DVD-screensaver/)
 
 ---
 
