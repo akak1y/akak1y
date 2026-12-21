@@ -50,10 +50,9 @@
     const NPM_USER = 'akak1y';
     const npmList = $('#npm-list');
     const npmStatus = $('#npm-status');
-    let npmState = { status: 'loading', items: [] };
+    let npmState = { status: 'loading', items: [], downloads: {} };
 
     const PKG_META = {
-        faultguard: { status: { en: 'in development', ru: 'в разработке' } },
         canvasmapper: { demo: 'https://akak1y.github.io/canvasmapper/' },
     };
 
@@ -63,6 +62,11 @@
             (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
         );
     const cleanRepo = (u) => (u ? u.replace(/^git\+/, '').replace(/\.git$/, '') : '');
+
+    function verClass(v) {
+        const major = parseInt(String(v).split('.')[0], 10);
+        return major === 0 ? 'orange' : 'version';
+    }
 
     function renderNpm() {
         const ru = lang === 'ru';
@@ -94,22 +98,19 @@
                           year: 'numeric',
                       })
                     : '';
-
-                const statusBadge = meta.status
-                    ? `<span class="b orange">${ru ? meta.status.ru : meta.status.en}</span>`
-                    : '';
-                const demoUrl = meta.demo || l.homepage || '';
+                const dl = npmState.downloads[p.name];
+                const dlBadge = dl != null ? `<span class="b downloads">${dl}/month</span>` : '';
+                const demoUrl = meta.demo || '';
 
                 const links = [`<a href="${npmUrl}">npm →</a>`];
-                if (demoUrl && !meta.status)
-                    links.push(`<a href="${esc(demoUrl)}">${ru ? 'демо' : 'demo'} →</a>`);
+                if (demoUrl) links.push(`<a href="${esc(demoUrl)}">${ru ? 'демо' : 'demo'} →</a>`);
                 if (repo) links.push(`<a href="${esc(repo)}">${ru ? 'исходники' : 'source'} →</a>`);
 
                 return `
         <div class="project">
           <h3><a href="${npmUrl}">${esc(p.name)}</a>
-              <span class="b green">v${esc(p.version)}</span>
-              ${statusBadge}</h3>
+              <span class="b ${verClass(p.version)}">v${esc(p.version)}</span>
+              ${dlBadge}</h3>
           ${p.description ? `<p>${esc(p.description)}</p>` : ''}
           <div class="meta">${ru ? 'обновлено' : 'updated'}: ${date}</div>
           <div class="plinks">${links.join('')}</div>
@@ -125,16 +126,29 @@
             return r.json();
         })
         .then((data) => {
-            npmState = {
-                status: 'ok',
-                items: (data.objects || [])
-                    .map((o) => o.package)
-                    .sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))),
-            };
+            const items = (data.objects || [])
+                .map((o) => o.package)
+                .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+            return Promise.all(
+                items.map((p) =>
+                    fetch(
+                        `https://api.npmjs.org/downloads/point/last-month/${encodeURIComponent(p.name)}`,
+                    )
+                        .then((r) => (r.ok ? r.json() : {}))
+                        .catch(() => ({}))
+                        .then((j) => [p.name, j.downloads]),
+                ),
+            ).then((pairs) => ({
+                items,
+                downloads: Object.fromEntries(pairs.filter(([, n]) => n != null)),
+            }));
+        })
+        .then(({ items, downloads }) => {
+            npmState = { status: 'ok', items, downloads };
             renderNpm();
         })
         .catch(() => {
-            npmState = { status: 'error', items: [] };
+            npmState = { status: 'error', items: [], downloads: {} };
             renderNpm();
         });
 

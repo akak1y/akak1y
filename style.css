@@ -405,3 +405,41 @@ footer {
 .shot.expanded::after {
     opacity: 0;
 }
+
+/* --- badge colors aligned with profile README (shields.io palette) --- */
+.b.green {
+    background: #44cc11;
+    color: #000;
+}
+.b.blue {
+    background: #007ec6;
+    color: #fff;
+}
+.b.black {
+    background: #000000;
+    color: #fff;
+}
+.b.violet {
+    background: #7e3bff;
+    color: #fff;
+}
+.b.red {
+    background: #e05d44;
+    color: #fff;
+}
+.b.grey {
+    background: #555555;
+    color: #fff;
+}
+.b.orange {
+    background: #fe7d37;
+    color: #000;
+}
+.b.version {
+    background: #3fb950;
+    color: #000;
+}
+.b.downloads {
+    background: #007ec6;
+    color: #fff;
+}
