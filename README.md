@@ -36,7 +36,7 @@ last activity ![last activity](https://img.shields.io/badge/akak1y%2FDVD--screen
 - **[Alt](https://github.com/akak1y/Alt-b)** — university Matrix messenger, my role backend + architecture, 83 tests.  
   ![Team](https://img.shields.io/badge/Team-red?style=for-the-badge)
 
-- **Noema** — a closed-source experiment in artificial cognition. Win32, Direct2D, WASAPI, multithreading, no frameworks.  
+- **Noema** — a closed-source experiment in artificial cognition. C++, Win32, Direct2D, WASAPI, multithreading, no frameworks.  
   ![Private](https://img.shields.io/badge/Private-black?style=for-the-badge)
 
 - **[DVD-screensaver](https://github.com/akak1y/DVD-screensaver)** — finished screensaver with per-pixel NumPy recoloring.  
