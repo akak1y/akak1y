@@ -7,7 +7,7 @@ backend engineer who follows interesting problems, not a fixed domain. the commo
 **open to:** remote backend / fullstack / game-server on Node.js + TypeScript; also QA automation and application support.
 
 <!-- LAST_ACTIVITY_BADGE_START -->
-last activity ![last activity](https://img.shields.io/badge/akak1y%2Fcanvasmapper-02.01.2027%2001%3A47%20MSK-7c3aed?labelColor=1f2937&style=flat-square)
+last activity ![last activity](https://img.shields.io/badge/akak1y%2FRAGEMP__server-02.01.2027%2014%3A51%20MSK-7c3aed?labelColor=1f2937&style=flat-square)
 <!-- LAST_ACTIVITY_BADGE_END -->
 
 ---
